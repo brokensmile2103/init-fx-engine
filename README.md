@@ -22,6 +22,7 @@ Perfect for celebrations, user engagement, or adding a touch of flair to your si
 - Seasonal Effects: Halloween, Christmas, New Year, Tết, Valentine, Mid-Autumn — automatic holiday calendar (lunar dates through 2040), custom schedule or always-on
 - Particle backgrounds: network links, stars, snow, bubbles, fireflies, emoji
 - Snowfall with automatic or custom scheduling — classic round flakes with random depth, soft glow or crystal styles, custom color, wind, battery saver mode
+- Snow Cap: realistic snow piled on top of featured images or any element you choose — SVG + CSS only, with schedule, target selectors, height, sparkle and soft shadow
 - Animated preloaders with 6 styles (Dot, Bar, Logo, Flower, Spinner, Emoji)
 - Grayscale mode (manual or scheduled) for solemn occasions
 - Keyword triggers in comments and content
@@ -45,7 +46,7 @@ See the full changelog on [WordPress.org](https://wordpress.org/plugins/init-fx-
 
 ## Developers
 
-**JavaScript:** `FXEngine.trigger(name, options)`, `FXEngine.register(name, fn)`, `FXEngine.effects()`, `FXEngine.scan(root)`, `FXInline.format(root)`
+**JavaScript:** `FXEngine.trigger(name, options)`, `FXEngine.register(name, fn)`, `FXEngine.effects()`, `FXEngine.scan(root)`, `FXInline.format(root)`, `initFxSnowcap.apply(el)` / `.remove(el)` / `.start()` / `.stop()`
 
 | Filter | Purpose |
 | --- | --- |
