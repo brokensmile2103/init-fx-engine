@@ -1,0 +1,90 @@
+/**
+ * Init FX Engine — Snow Cap.
+ *
+ * Realistic snow piled on top of an element, drawn from three SVG parts: a clump on
+ * the left corner and one on the right corner (both drape over the sides) joined by a
+ * thin film. The clumps keep their proportions; only the film stretches with the width.
+ * The SVG files live in ../svg/snowcap/ (paths are relative to this file).
+ *
+ * Tunable per element with CSS custom properties (set by fx-snowcap.js, can be
+ * overridden in your theme):
+ *   --fx-sc-size   Height of the snow layer.
+ *   --fx-sc-lift   Fraction of the layer that sits above the element's top edge.
+ *   --fx-sc-z      z-index of the layer.
+ */
+
+.init-fx-snowcap {
+	--fx-sc-size: 27px;
+	--fx-sc-lift: 0.34;
+	--fx-sc-offset: 0px;
+	--fx-sc-flip: 1;
+	--fx-sc-z: 2;
+	--fx-sc-shadow: drop-shadow(0 2px 3px rgba(20, 40, 90, 0.28));
+
+	position: absolute;
+	top: var(--fx-sc-y, 0);
+	left: var(--fx-sc-x, 0);
+	z-index: var(--fx-sc-z);
+	box-sizing: border-box;
+	width: var(--fx-sc-w, 100%);
+	height: var(--fx-sc-size);
+	margin: 0;
+	padding: 0;
+	border: 0;
+	pointer-events: none;
+	user-select: none;
+	transform: translateY(calc(var(--fx-sc-size) * var(--fx-sc-lift) * -1)) scaleX(var(--fx-sc-flip));
+	filter: var(--fx-sc-shadow);
+	background-image: url("../svg/snowcap/real-start.svg"), url("../svg/snowcap/real-end.svg");
+	background-repeat: no-repeat;
+	background-position: left top, right top;
+	background-size: auto 100%;
+}
+
+.init-fx-snowcap--flat {
+	--fx-sc-shadow: none;
+}
+
+/* The thin film between the two clumps, fading in and out over the clumps' tails so there is no seam. */
+.init-fx-snowcap::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: calc(var(--fx-sc-size) * 2.0909);
+	bottom: 0;
+	left: calc(var(--fx-sc-size) * 4.3636);
+	background: url("../svg/snowcap/real-mid.svg") var(--fx-sc-offset) 0 / calc(var(--fx-sc-size) * 20) 100% repeat-x;
+	-webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(var(--fx-sc-size) * 0.6364), #000 calc(100% - var(--fx-sc-size) * 0.6364), transparent);
+	mask-image: linear-gradient(90deg, transparent, #000 calc(var(--fx-sc-size) * 0.6364), #000 calc(100% - var(--fx-sc-size) * 0.6364), transparent);
+}
+
+/* Optional twinkling sparkles. */
+.init-fx-snowcap__sparkle {
+	position: absolute;
+	width: var(--fx-sc-sp, 7px);
+	height: var(--fx-sc-sp, 7px);
+	margin: calc(var(--fx-sc-sp, 7px) / -2) 0 0 calc(var(--fx-sc-sp, 7px) / -2);
+	background: url("../svg/snowcap/sparkle.svg") center / contain no-repeat;
+	opacity: 0;
+	transform: scale(0.4);
+	animation: init-fx-snowcap-twinkle var(--fx-sc-dur, 2.8s) ease-in-out var(--fx-sc-delay, 0s) infinite;
+}
+
+@keyframes init-fx-snowcap-twinkle {
+
+	0%,
+	100% {
+		opacity: 0;
+		transform: scale(0.35) rotate(0deg);
+	}
+
+	45% {
+		opacity: 1;
+		transform: scale(1) rotate(45deg);
+	}
+
+	60% {
+		opacity: 0.9;
+		transform: scale(0.8) rotate(60deg);
+	}
+}

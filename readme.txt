@@ -4,7 +4,7 @@ Tags: animation, effect, confetti, snow, particles
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ Bring your WordPress site to life with visual effects, particle backgrounds and 
 > 🎉 Celebrate milestones with fireworks or cannon blasts  
 > 💬 Let users experience emoji reactions and heart rain in comments  
 > ❄️ Classic snowfall with random depth, on an automatic or custom schedule  
+> 🏔️ Snow cap: realistic snow piled on top of featured images or any element you choose  
 > 🎄 Hand-drawn seasonal scenes: Christmas, New Year, Lunar New Year (Tết), Valentine, Mid-Autumn, Halloween — with decorations  
 > ✨ Particle backgrounds (stars, snow, bubbles, fireflies, network, emoji) powered by tsParticles  
 > 🎆 Real fireworks show for New Year's Eve and celebrations  
@@ -39,6 +40,7 @@ GitHub repository: [https://github.com/brokensmile2103/init-fx-engine](https://g
 - Supports gradient or solid background for preloader
 - Auto-fetch favicon for logo-based animation
 - Snowfall with date scheduler (auto/custom), 4 snow styles, custom color, wind, battery saver mode and small-screen option
+- Snow cap: realistic snow layer on top of images and elements, with date scheduler, target selectors, height, sparkle and soft shadow
 - Grayscale mode (manual or scheduled)
 - Keywords to trigger effects inside comments or post content
 - Real-time preview of effects in settings page
@@ -52,7 +54,7 @@ Since 2.0.2 the plugin only loads what the current page needs:
 - **fx-inline.js** (inline formatting and spoilers, no dependency): only when Inline Formatting is enabled
 - **tsParticles + fx-ambient.js**: only on pages with an `[initfxen-fx-ambient]` shortcode or an FX Ambient Section block, and each background starts only when it scrolls near the viewport
 - **fireworks-js**: lazy-loaded the first time a Fireworks Show actually runs
-- **Snowfall, Seasonal Effects, Preloader, Grayscale**: only when enabled and scheduled for today
+- **Snowfall, Snow Cap, Seasonal Effects, Preloader, Grayscale**: only when enabled and scheduled for today
 
 On every other page a tiny inline stub keeps `runEffect()` and `FXEngine.trigger()` available: the first call loads canvas-confetti and `fx-engine.js`, then plays the effect. Themes and plugins that fire effects from JavaScript (for example Init User Engine on check-in streaks, rewards and level-ups) work without any setup and without loading the engine on every page.
 
@@ -89,6 +91,21 @@ Go to **Settings → Init FX Engine → Snowfall Effect**. Snowfall runs on its 
 - The **Preview** button plays the snow over a night-sky backdrop right in the settings page
 
 Performance: pre-rendered sprites, frame-rate independent motion, fewer flakes on small screens, no canvas reallocation when the mobile address bar shows or hides, stops when the tab is hidden, starts after the page has loaded and respects "reduce motion".
+
+== Snow Cap ==
+
+Go to **Settings → Init FX Engine → Snow Cap Effect**. It piles a realistic layer of snow on the top edge of featured images or any element you choose. It is drawn with SVG and CSS only (no canvas, no library):
+
+- **Schedule**: automatic (Dec 20 – Dec 31) or custom dates, optionally homepage only
+- **Target elements**: CSS selectors separated by commas; default `.wp-post-image` (featured images). Works with images and any other element
+- **Snow height**: 18–60 px; it shrinks automatically on narrow elements
+- **Sparkle**: optional twinkling sparkles on the snow
+- **Soft shadow**: helps the snow stand out on light backgrounds
+- **Small screens**: optionally hide the snow cap below 768px
+- **Accessibility**: sparkles are not animated when the visitor has "reduce motion" turned on
+- A live preview in the settings page shows every change instantly
+
+The stylesheet and script are loaded only when the effect is enabled and scheduled for today. Late-loaded elements (infinite scroll, AJAX) are picked up automatically, and the markup is removed cleanly when the effect stops.
 
 == Seasonal Effects ==
 
@@ -143,6 +160,9 @@ Yes. Developers can hook into the engine via JavaScript or WordPress hooks.
 = Is the plugin heavy or slow? =  
 No. Since 2.0.2 every script is loaded only on pages that actually use it — a page without keywords, FX shortcodes/blocks or scheduled effects only gets a tiny inline stub, and the engine is downloaded the first time an effect is actually triggered. See the "Smart Loading" section.
 
+= Can the snow cap sit on something other than featured images? =  
+Yes. In **Snow Cap Effect → Target elements** enter any CSS selectors, for example `.wp-post-image, .card, .site-logo`. The snow is placed on the top edge of each element, so leave a little room above it.
+
 = Can I use the effects outside of comments? =  
 Yes. Use the `[initfxen-fx]` shortcode, the FX Trigger block, or call `FXEngine.trigger('effect')` in JavaScript.
 
@@ -180,6 +200,15 @@ Yes. You can format text using simple markers:
 11. Lunar New Year (Tết) scene: swinging lanterns, peach and apricot blossoms, lucky-money envelopes, and blurred spoilers.
 
 == Changelog ==
+
+= 2.0.5 – December 16, 2026 =
+- **New: Snow Cap effect** — a realistic layer of snow on top of featured images or any elements you choose, drawn with SVG and CSS (no canvas, no library)
+- **New Snow Cap settings**: enable, schedule (auto Dec 20 – Dec 31 or custom dates), homepage only, target elements (CSS selectors), snow height, sparkle, soft shadow, small-screen option, reduce-motion option and a live preview in the settings page
+- **Performance**: the Snow Cap stylesheet and script are enqueued only when the effect is enabled and scheduled for today; the script starts when the browser is idle
+- **Compatibility**: works with `<img>` and any other element, follows layout changes and late-loaded elements, and restores the original styles when stopped
+- **JavaScript API**: `initFxSnowcap.apply( element )`, `initFxSnowcap.remove( element )`, `initFxSnowcap.start()` and `initFxSnowcap.stop()`
+- **Internationalization**: new strings added to the template and to the Vietnamese translation
+- **Readme**: new Snow Cap section
 
 = 2.0.4 – November 20, 2026 =
 - **Fix**: effects fired from JavaScript with `runEffect()` or `FXEngine.trigger()` did nothing on pages without keyword effects, FX shortcodes or blocks, since Smart loading (2.0.2) no longer loaded the engine there. For example, Init User Engine's celebrations for 7-day and 30-day check-in streaks, claimed rewards and level-ups never played on sites with default settings
@@ -337,4 +366,4 @@ The full, human-readable source code of these libraries is available at the repo
 
 Previous versions also bundled particles.js 2.0.0 (MIT, Vincent Garreau); it was removed in 2.0.2.
 
-All other code (snowfall and seasonal renderers, effects, inline formatting) is original work of this plugin, licensed under GPLv2 or later.
+All other code (snowfall, snow cap and seasonal renderers, effects, inline formatting) is original work of this plugin, licensed under GPLv2 or later.

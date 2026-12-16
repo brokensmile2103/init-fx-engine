@@ -76,6 +76,32 @@
 		}
 
 		// ---------------------------------------------------------------
+		// Snow cap — live preview on the sample box, follows the form fields.
+		// ---------------------------------------------------------------
+		var capBox = document.querySelector( '.fx-snowcap-settings' );
+		var capPreview = capBox ? capBox.querySelector( '.fx-snowcap-preview' ) : null;
+		if ( capPreview && window.initFxSnowcap ) {
+			var capTimer = 0;
+			var renderCap = function () {
+				window.initFxSnowcap.remove( capPreview );
+				window.initFxSnowcap.apply( capPreview, {
+					size: valueOf( capBox, '.fx-snowcap-size' ),
+					sparkle: valueOf( capBox, '.fx-snowcap-sparkle' ),
+					shadow: valueOf( capBox, '.fx-snowcap-shadow' ),
+					reducedMotion: false,
+				} );
+			};
+			var queueCap = function () {
+				window.clearTimeout( capTimer );
+				capTimer = window.setTimeout( renderCap, 200 );
+			};
+
+			capBox.addEventListener( 'input', queueCap );
+			capBox.addEventListener( 'change', queueCap );
+			renderCap();
+		}
+
+		// ---------------------------------------------------------------
 		// Seasonal effects — dùng giá trị đang nhập trong form (chưa cần lưu).
 		// ---------------------------------------------------------------
 		var seasonalBtn = document.querySelector( '.fx-seasonal-preview-btn' );

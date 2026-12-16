@@ -3,7 +3,7 @@
  * Settings page template — chia thành từng mục (h2 + mô tả + form-table).
  *
  * Được include bên trong init_plugin_suite_fx_engine_settings_page(), nên các
- * biến ở đây ($keywords, $snowfall, $grayscale, $preloader, $inlinefmt, $seasonal)
+ * biến ở đây ($keywords, $snowfall, $snowcap, $grayscale, $preloader, $inlinefmt, $seasonal)
  * là biến cục bộ của hàm đó. Tên field giữ nguyên như các bản trước để không ảnh
  * hưởng dữ liệu đã lưu.
  *
@@ -38,6 +38,7 @@ $sections = array(
 	'init-fx-preloader' => __( 'Preloader', 'init-fx-engine' ),
 	'init-fx-keywords'  => __( 'Keyword Effects', 'init-fx-engine' ),
 	'init-fx-snowfall'  => __( 'Snowfall', 'init-fx-engine' ),
+	'init-fx-snowcap'   => __( 'Snow Cap', 'init-fx-engine' ),
 	'init-fx-seasonal'  => __( 'Seasonal Effects', 'init-fx-engine' ),
 	'init-fx-ambient'   => __( 'Particle Backgrounds', 'init-fx-engine' ),
 	'init-fx-grayscale' => __( 'Grayscale', 'init-fx-engine' ),
@@ -311,6 +312,139 @@ $sections = array(
 							<input type="checkbox" name="init_plugin_suite_fx_engine_snowfall[reduced_motion]" id="init_fx_snowfall_reduced_motion" value="1" <?php checked( ! empty( $snowfall['reduced_motion'] ) ); ?>>
 							<?php esc_html_e( 'Respect the visitor\'s "reduce motion" system setting', 'init-fx-engine' ); ?>
 						</label>
+					</td>
+				</tr>
+			</table>
+		</div>
+
+		<?php // ===== SNOW CAP ===== ?>
+		<div class="fx-snowcap-settings">
+			<h2 id="init-fx-snowcap"><?php esc_html_e( 'Snow Cap Effect', 'init-fx-engine' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Snow piled on top of featured images or any elements you choose, on an automatic or custom schedule.', 'init-fx-engine' ); ?>
+			</p>
+			<table class="form-table" role="presentation">
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_enabled"><?php esc_html_e( 'Enable', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[enabled]" id="init_fx_snowcap_enabled" value="1" <?php checked( ! empty( $snowcap['enabled'] ) ); ?>>
+							<?php esc_html_e( 'Enable snow cap effect on site', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Schedule', 'init-fx-engine' ); ?></th>
+					<td>
+						<fieldset>
+							<label>
+								<input type="radio" name="init_plugin_suite_fx_engine_snowcap[mode]" value="auto" <?php checked( $snowcap['mode'], 'auto' ); ?>>
+								<?php esc_html_e( 'Auto schedule (Dec 20 – Dec 31)', 'init-fx-engine' ); ?>
+							</label>
+							<br>
+							<label>
+								<input type="radio" name="init_plugin_suite_fx_engine_snowcap[mode]" value="custom" <?php checked( $snowcap['mode'], 'custom' ); ?>>
+								<?php esc_html_e( 'Custom schedule', 'init-fx-engine' ); ?>
+							</label>
+						</fieldset>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Custom dates', 'init-fx-engine' ); ?></th>
+					<td>
+						<label><?php esc_html_e( 'Start Date', 'init-fx-engine' ); ?>:
+							<input type="date" name="init_plugin_suite_fx_engine_snowcap[custom_start]" value="<?php echo esc_attr( $snowcap['custom_start'] ); ?>">
+						</label>
+						&nbsp;
+						<label><?php esc_html_e( 'End Date', 'init-fx-engine' ); ?>:
+							<input type="date" name="init_plugin_suite_fx_engine_snowcap[custom_end]" value="<?php echo esc_attr( $snowcap['custom_end'] ); ?>">
+						</label>
+						<p class="description"><?php esc_html_e( 'Only used with the custom schedule.', 'init-fx-engine' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_homepage_only"><?php esc_html_e( 'Homepage only', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[homepage_only]" id="init_fx_snowcap_homepage_only" value="1" <?php checked( ! empty( $snowcap['homepage_only'] ) ); ?>>
+							<?php esc_html_e( 'Show snow cap effect on homepage only', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_selector"><?php esc_html_e( 'Target elements', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<input type="text" name="init_plugin_suite_fx_engine_snowcap[selector]" id="init_fx_snowcap_selector" class="regular-text code fx-snowcap-selector"
+							value="<?php echo esc_attr( $snowcap['selector'] ); ?>"
+							placeholder=".wp-post-image">
+						<p class="description"><?php esc_html_e( 'CSS selectors separated by commas. Works with images and any other element — the snow sits on its top edge. Default: .wp-post-image (featured images).', 'init-fx-engine' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_size"><?php esc_html_e( 'Snow height', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<input type="number" name="init_plugin_suite_fx_engine_snowcap[size]" id="init_fx_snowcap_size" class="fx-snowcap-size"
+							value="<?php echo esc_attr( $snowcap['size'] ); ?>"
+							min="18" max="60" step="1">
+						<p class="description"><?php esc_html_e( 'Height of the snow layer in pixels (18–60). It shrinks automatically on narrow elements and rises a few pixels above the element, so leave a little room above it.', 'init-fx-engine' ); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_sparkle"><?php esc_html_e( 'Sparkle', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[sparkle]" id="init_fx_snowcap_sparkle" class="fx-snowcap-sparkle" value="1" <?php checked( ! empty( $snowcap['sparkle'] ) ); ?>>
+							<?php esc_html_e( 'Add twinkling sparkles on the snow', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_shadow"><?php esc_html_e( 'Soft shadow', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[shadow]" id="init_fx_snowcap_shadow" class="fx-snowcap-shadow" value="1" <?php checked( ! empty( $snowcap['shadow'] ) ); ?>>
+							<?php esc_html_e( 'Add a soft shadow under the snow (helps it stand out on light backgrounds)', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_hide_mobile"><?php esc_html_e( 'Small screens', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[hide_mobile]" id="init_fx_snowcap_hide_mobile" value="1" <?php checked( ! empty( $snowcap['hide_mobile'] ) ); ?>>
+							<?php esc_html_e( 'Do not show snow cap on screens narrower than 768px', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row">
+						<label for="init_fx_snowcap_reduced_motion"><?php esc_html_e( 'Accessibility', 'init-fx-engine' ); ?></label>
+					</th>
+					<td>
+						<label>
+							<input type="checkbox" name="init_plugin_suite_fx_engine_snowcap[reduced_motion]" id="init_fx_snowcap_reduced_motion" value="1" <?php checked( ! empty( $snowcap['reduced_motion'] ) ); ?>>
+							<?php esc_html_e( 'Do not animate sparkles when the visitor\'s "reduce motion" setting is on', 'init-fx-engine' ); ?>
+						</label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e( 'Live preview', 'init-fx-engine' ); ?></th>
+					<td>
+						<div class="fx-snowcap-preview" style="position:relative;max-width:420px;height:130px;margin-top:24px;border-radius:8px;background:linear-gradient(135deg,#0f172a,#1e3a5f);"></div>
 					</td>
 				</tr>
 			</table>

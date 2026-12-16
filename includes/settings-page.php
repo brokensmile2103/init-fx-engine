@@ -62,10 +62,25 @@ function init_plugin_suite_fx_engine_admin_assets() {
 		true
 	);
 
+	wp_enqueue_style(
+		'init-plugin-suite-fx-snowcap',
+		INIT_PLUGIN_SUITE_FX_ENGINE_ASSETS_URL . 'css/fx-snowcap.css',
+		array(),
+		INIT_PLUGIN_SUITE_FX_ENGINE_VERSION
+	);
+
+	wp_enqueue_script(
+		'init-plugin-suite-fx-snowcap',
+		INIT_PLUGIN_SUITE_FX_ENGINE_ASSETS_URL . 'js/fx-snowcap.js',
+		array(),
+		INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
+		true
+	);
+
 	wp_enqueue_script(
 		'init-plugin-suite-fx-engine-admin-preview',
 		INIT_PLUGIN_SUITE_FX_ENGINE_ASSETS_URL . 'js/admin-preview.js',
-		array( INIT_PLUGIN_SUITE_FX_ENGINE_HANDLE_ENGINE, 'init-plugin-suite-fx-seasonal', 'init-plugin-suite-fx-snowfall', 'init-plugin-suite-fx-ambient' ),
+		array( INIT_PLUGIN_SUITE_FX_ENGINE_HANDLE_ENGINE, 'init-plugin-suite-fx-seasonal', 'init-plugin-suite-fx-snowfall', 'init-plugin-suite-fx-snowcap', 'init-plugin-suite-fx-ambient' ),
 		INIT_PLUGIN_SUITE_FX_ENGINE_VERSION,
 		true
 	);
@@ -124,6 +139,7 @@ function init_plugin_suite_fx_engine_register_settings() {
 	$settings = array(
 		'init_plugin_suite_fx_engine_keywords'  => 'init_plugin_suite_fx_engine_sanitize_keywords',
 		'init_plugin_suite_fx_engine_snowfall'  => 'init_plugin_suite_fx_engine_sanitize_snowfall',
+		'init_plugin_suite_fx_engine_snowcap'   => 'init_plugin_suite_fx_engine_sanitize_snowcap',
 		'init_plugin_suite_fx_engine_grayscale' => 'init_plugin_suite_fx_engine_sanitize_grayscale',
 		'init_plugin_suite_fx_engine_preloader' => 'init_plugin_suite_fx_engine_sanitize_preloader',
 		'init_plugin_suite_fx_engine_inlinefmt' => 'init_plugin_suite_fx_engine_sanitize_inlinefmt',
@@ -201,6 +217,7 @@ function init_plugin_suite_fx_engine_settings_page() {
 	);
 
 	$snowfall  = init_plugin_suite_fx_engine_get_snowfall_settings();
+	$snowcap   = init_plugin_suite_fx_engine_get_snowcap_settings();
 	$inlinefmt = init_plugin_suite_fx_engine_get_inlinefmt_settings();
 	$seasonal  = init_plugin_suite_fx_engine_get_seasonal_settings();
 

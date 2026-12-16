@@ -12,6 +12,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 delete_option( 'init_plugin_suite_fx_engine_keywords' );
 delete_option( 'init_plugin_suite_fx_engine_snowfall' );
+delete_option( 'init_plugin_suite_fx_engine_snowcap' );
 delete_option( 'init_plugin_suite_fx_engine_grayscale' );
 delete_option( 'init_plugin_suite_fx_engine_preloader' );
 delete_option( 'init_plugin_suite_fx_engine_inlinefmt' );

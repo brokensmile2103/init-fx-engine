@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Init FX Engine 2.0.3\n"
+"Project-Id-Version: Init FX Engine 2.0.5\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-01T09:38:20+00:00\n"
-"PO-Revision-Date: 2026-10-01T09:38:20+00:00\n"
+"PO-Revision-Date: 2026-12-16T05:50:00+00:00\n"
 "Language: vi\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: init-fx-engine\n"
@@ -850,3 +850,63 @@ msgstr "Màn hình nhỏ"
 #: includes/settings-form.php:301
 msgid "Do not show snowfall on screens narrower than 768px"
 msgstr "Không hiện tuyết trên màn hình hẹp hơn 768px"
+
+#: includes/settings-form.php:41
+msgid "Snow Cap"
+msgstr "Tuyết phủ"
+
+#: includes/settings-form.php:322
+msgid "Snow Cap Effect"
+msgstr "Hiệu ứng tuyết phủ"
+
+#: includes/settings-form.php:324
+msgid "Snow piled on top of featured images or any elements you choose, on an automatic or custom schedule."
+msgstr "Tuyết phủ lên đỉnh ảnh đại diện hoặc bất kỳ phần tử nào bạn chọn, theo lịch tự động hoặc tùy chỉnh."
+
+#: includes/settings-form.php:334
+msgid "Enable snow cap effect on site"
+msgstr "Bật hiệu ứng tuyết phủ trên trang"
+
+#: includes/settings-form.php:374
+msgid "Show snow cap effect on homepage only"
+msgstr "Chỉ hiển thị hiệu ứng tuyết phủ ở trang chủ"
+
+#: includes/settings-form.php:380
+msgid "Target elements"
+msgstr "Phần tử cần phủ tuyết"
+
+#: includes/settings-form.php:386
+msgid "CSS selectors separated by commas. Works with images and any other element — the snow sits on its top edge. Default: .wp-post-image (featured images)."
+msgstr "Các bộ chọn CSS, cách nhau bằng dấu phẩy. Dùng được cho ảnh và mọi phần tử khác — tuyết nằm trên mép trên của phần tử. Mặc định: .wp-post-image (ảnh đại diện)."
+
+#: includes/settings-form.php:391
+msgid "Snow height"
+msgstr "Chiều cao lớp tuyết"
+
+#: includes/settings-form.php:397
+msgid "Height of the snow layer in pixels (18–60). It shrinks automatically on narrow elements and rises a few pixels above the element, so leave a little room above it."
+msgstr "Chiều cao lớp tuyết tính bằng pixel (18–60). Tự thu nhỏ trên phần tử hẹp và nhô lên vài pixel phía trên phần tử, nên hãy chừa một chút khoảng trống phía trên."
+
+#: includes/settings-form.php:402
+msgid "Sparkle"
+msgstr "Lấp lánh"
+
+#: includes/settings-form.php:407
+msgid "Add twinkling sparkles on the snow"
+msgstr "Thêm các đốm sáng lấp lánh trên lớp tuyết"
+
+#: includes/settings-form.php:413
+msgid "Soft shadow"
+msgstr "Bóng đổ nhẹ"
+
+#: includes/settings-form.php:418
+msgid "Add a soft shadow under the snow (helps it stand out on light backgrounds)"
+msgstr "Thêm bóng đổ nhẹ bên dưới lớp tuyết (giúp tuyết nổi bật trên nền sáng)"
+
+#: includes/settings-form.php:429
+msgid "Do not show snow cap on screens narrower than 768px"
+msgstr "Không hiện tuyết phủ trên màn hình hẹp hơn 768px"
+
+#: includes/settings-form.php:440
+msgid "Do not animate sparkles when the visitor's \"reduce motion\" setting is on"
+msgstr "Không cho đốm sáng chuyển động khi khách truy cập bật tùy chọn \"giảm chuyển động\""
