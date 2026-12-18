@@ -1,69 +1,110 @@
 /**
  * Init FX Engine — Snow Cap.
  *
- * Realistic snow piled on top of an element, drawn from three SVG parts: a clump on
- * the left corner and one on the right corner (both drape over the sides) joined by a
- * thin film. The clumps keep their proportions; only the film stretches with the width.
- * The SVG files live in ../svg/snowcap/ (paths are relative to this file).
+ * Each snow layer is a small inline SVG drawn by fx-snowcap.js for the element it sits
+ * on: it follows the element's rounded corners, droops a little over the front, and
+ * has a shaded underside, fine grain and a soft contact shadow.
  *
- * Tunable per element with CSS custom properties (set by fx-snowcap.js, can be
- * overridden in your theme):
- *   --fx-sc-size   Height of the snow layer.
- *   --fx-sc-lift   Fraction of the layer that sits above the element's top edge.
- *   --fx-sc-z      z-index of the layer.
+ * Tunable from a theme with CSS custom properties, for example:
+ *   .init-fx-snowcap { --fx-sc-z: 5; --fx-sc-light: #fff; --fx-sc-shade: #b7c9e6; }
+ *
+ *   --fx-sc-z        z-index of the snow layer.
+ *   --fx-sc-light    Colour at the top of the snow.
+ *   --fx-sc-mid      Colour in the middle of the snow.
+ *   --fx-sc-low      Colour at the bottom of the snow.
+ *   --fx-sc-shade    Colour of the shaded underside.
+ *   --fx-sc-grain    Colour of the fine grain.
+ *   --fx-sc-edge     Colour of the thin outline (keeps white snow visible on white pages).
+ *   --fx-sc-cast     Colour of the soft shadow under the snow.
  */
 
 .init-fx-snowcap {
-	--fx-sc-size: 27px;
-	--fx-sc-lift: 0.34;
-	--fx-sc-offset: 0px;
-	--fx-sc-flip: 1;
 	--fx-sc-z: 2;
-	--fx-sc-shadow: drop-shadow(0 2px 3px rgba(20, 40, 90, 0.28));
+	--fx-sc-light: #fff;
+	--fx-sc-mid: #f3f7fd;
+	--fx-sc-low: #cad8ee;
+	--fx-sc-shade: #a9bfe0;
+	--fx-sc-grain: rgba(110, 140, 190, 0.22);
+	--fx-sc-edge: rgba(120, 146, 190, 0.38);
+	--fx-sc-cast: rgba(12, 28, 60, 0.3);
 
 	position: absolute;
-	top: var(--fx-sc-y, 0);
-	left: var(--fx-sc-x, 0);
 	z-index: var(--fx-sc-z);
+	display: block;
 	box-sizing: border-box;
-	width: var(--fx-sc-w, 100%);
-	height: var(--fx-sc-size);
+	height: 0;
 	margin: 0;
 	padding: 0;
 	border: 0;
+	overflow: visible;
+	line-height: 0;
 	pointer-events: none;
 	user-select: none;
-	transform: translateY(calc(var(--fx-sc-size) * var(--fx-sc-lift) * -1)) scaleX(var(--fx-sc-flip));
-	filter: var(--fx-sc-shadow);
-	background-image: url("../svg/snowcap/real-start.svg"), url("../svg/snowcap/real-end.svg");
-	background-repeat: no-repeat;
-	background-position: left top, right top;
-	background-size: auto 100%;
+	-webkit-user-select: none;
 }
 
-.init-fx-snowcap--flat {
-	--fx-sc-shadow: none;
-}
-
-/* The thin film between the two clumps, fading in and out over the clumps' tails so there is no seam. */
-.init-fx-snowcap::before {
-	content: "";
+.init-fx-snowcap > svg {
 	position: absolute;
-	top: 0;
-	right: calc(var(--fx-sc-size) * 2.0909);
-	bottom: 0;
-	left: calc(var(--fx-sc-size) * 4.3636);
-	background: url("../svg/snowcap/real-mid.svg") var(--fx-sc-offset) 0 / calc(var(--fx-sc-size) * 20) 100% repeat-x;
-	-webkit-mask-image: linear-gradient(90deg, transparent, #000 calc(var(--fx-sc-size) * 0.6364), #000 calc(100% - var(--fx-sc-size) * 0.6364), transparent);
-	mask-image: linear-gradient(90deg, transparent, #000 calc(var(--fx-sc-size) * 0.6364), #000 calc(100% - var(--fx-sc-size) * 0.6364), transparent);
+	display: block;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	overflow: visible;
+	background: none;
+	pointer-events: none;
+}
+
+.init-fx-snowcap__c1 {
+	stop-color: var(--fx-sc-light);
+}
+
+.init-fx-snowcap__c2 {
+	stop-color: var(--fx-sc-mid);
+}
+
+.init-fx-snowcap__c3 {
+	stop-color: var(--fx-sc-low);
+}
+
+.init-fx-snowcap__cast {
+	fill: var(--fx-sc-cast);
+	stroke: none;
+}
+
+.init-fx-snowcap__under {
+	fill: none;
+	stroke: var(--fx-sc-shade);
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	opacity: 0.5;
+}
+
+.init-fx-snowcap__grain {
+	fill: var(--fx-sc-grain);
+	stroke: none;
+}
+
+.init-fx-snowcap__edge {
+	fill: none;
+	stroke: var(--fx-sc-edge);
+	stroke-width: 0.8;
+	stroke-linejoin: round;
+}
+
+.init-fx-snowcap--flat .init-fx-snowcap__edge {
+	stroke-width: 0.6;
 }
 
 /* Optional twinkling sparkles. */
 .init-fx-snowcap__sparkle {
 	position: absolute;
+	display: block;
 	width: var(--fx-sc-sp, 7px);
 	height: var(--fx-sc-sp, 7px);
 	margin: calc(var(--fx-sc-sp, 7px) / -2) 0 0 calc(var(--fx-sc-sp, 7px) / -2);
+	padding: 0;
 	background: url("../svg/snowcap/sparkle.svg") center / contain no-repeat;
 	opacity: 0;
 	transform: scale(0.4);

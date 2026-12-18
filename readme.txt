@@ -4,7 +4,7 @@ Tags: animation, effect, confetti, snow, particles
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.5
+Stable tag: 2.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -94,7 +94,11 @@ Performance: pre-rendered sprites, frame-rate independent motion, fewer flakes o
 
 == Snow Cap ==
 
-Go to **Settings → Init FX Engine → Snow Cap Effect**. It piles a realistic layer of snow on the top edge of featured images or any element you choose. It is drawn with SVG and CSS only (no canvas, no library):
+Go to **Settings → Init FX Engine → Snow Cap Effect**. It piles a realistic layer of snow on the top edge of featured images or any element you choose. Each layer is a small SVG drawn for the element it sits on (no canvas, no library):
+
+- **Follows the real shape**: rounded corners (any `border-radius`, including round avatars and pill buttons) make the snow thin out and slide off the curve; square corners get a soft lip that droops over the side. When the rounded corner comes from a wrapper (a figure or card with `overflow: hidden`), the wrapper's shape is used
+- **Looks natural**: every layer has its own shape, a soft pillowy top, a few clumps hanging over the front, a cool shaded underside, fine grain and a soft contact shadow
+- **Leaves your theme alone**: no theme styles are changed. If a wrapper would clip the snow, it is placed just outside that wrapper; inside sliders and scroll boxes it is tucked inside the top edge instead
 
 - **Schedule**: automatic (Dec 20 – Dec 31) or custom dates, optionally homepage only
 - **Target elements**: CSS selectors separated by commas; default `.wp-post-image` (featured images). Works with images and any other element
@@ -105,7 +109,9 @@ Go to **Settings → Init FX Engine → Snow Cap Effect**. It piles a realistic 
 - **Accessibility**: sparkles are not animated when the visitor has "reduce motion" turned on
 - A live preview in the settings page shows every change instantly
 
-The stylesheet and script are loaded only when the effect is enabled and scheduled for today. Late-loaded elements (infinite scroll, AJAX) are picked up automatically, and the markup is removed cleanly when the effect stops.
+The stylesheet and script are loaded only when the effect is enabled and scheduled for today. Late-loaded elements (infinite scroll, AJAX) are picked up automatically, the snow follows hover effects, zooms and slide changes, and the markup is removed cleanly when the effect stops.
+
+Developers can change the snow colours from a theme with CSS custom properties on `.init-fx-snowcap` (`--fx-sc-light`, `--fx-sc-mid`, `--fx-sc-low`, `--fx-sc-shade`, `--fx-sc-grain`, `--fx-sc-edge`, `--fx-sc-cast`, `--fx-sc-z`), adjust the front-end configuration with the `init_plugin_suite_fx_engine_snowcap_config` filter, and call `initFxSnowcap.refresh()` after changing the layout from JavaScript.
 
 == Seasonal Effects ==
 
@@ -161,7 +167,7 @@ Yes. Developers can hook into the engine via JavaScript or WordPress hooks.
 No. Since 2.0.2 every script is loaded only on pages that actually use it — a page without keywords, FX shortcodes/blocks or scheduled effects only gets a tiny inline stub, and the engine is downloaded the first time an effect is actually triggered. See the "Smart Loading" section.
 
 = Can the snow cap sit on something other than featured images? =  
-Yes. In **Snow Cap Effect → Target elements** enter any CSS selectors, for example `.wp-post-image, .card, .site-logo`. The snow is placed on the top edge of each element, so leave a little room above it.
+Yes. In **Snow Cap Effect → Target elements** enter any CSS selectors, for example `.wp-post-image, .card, .site-logo`. The snow is placed on the top edge of each element and follows its rounded corners. It rises a little above the element; when there is no room above (for example inside a slider), it is tucked inside the top edge instead.
 
 = Can I use the effects outside of comments? =  
 Yes. Use the `[initfxen-fx]` shortcode, the FX Trigger block, or call `FXEngine.trigger('effect')` in JavaScript.
@@ -200,6 +206,15 @@ Yes. You can format text using simple markers:
 11. Lunar New Year (Tết) scene: swinging lanterns, peach and apricot blossoms, lucky-money envelopes, and blurred spoilers.
 
 == Changelog ==
+
+= 2.0.6 – December 18, 2026 =
+- **Snow Cap: more realistic snow** — each layer is now drawn for the element it sits on, with its own shape, a soft pillowy top, a few clumps hanging over the front, a shaded underside, fine grain and a soft contact shadow, instead of the same three stretched pictures on every element
+- **Snow Cap: fits rounded corners** — the snow follows any `border-radius` (elliptical and percentage values, round avatars, pill buttons): it thins out and slides off the curve, and square corners get a soft drooping lip. Rounded corners that come from a wrapper with `overflow: hidden` are detected too
+- **Snow Cap: no more theme style changes** — 2.0.5 switched clipping wrappers to `overflow: visible`, which could turn rounded images square and break card layouts. The snow is now placed outside the wrapper, or tucked inside the top edge in sliders and scroll boxes, and theme styles are left untouched
+- **Snow Cap: follows movement** — hover lifts, image zooms, slide changes and scrolling inside boxes; elements moved by the theme (masonry, AJAX) are re-attached
+- **Performance**: layers are measured and drawn in batches (two layout passes however many elements), redrawn only when their size or shape changes, and share one outline per layer
+- **Developer**: new filter `init_plugin_suite_fx_engine_snowcap_config`, new `initFxSnowcap.refresh()`, and CSS custom properties for the snow colours
+- **Cleanup**: the old snow pictures (`assets/svg/snowcap/real-*.svg`) were removed
 
 = 2.0.5 – December 16, 2026 =
 - **New: Snow Cap effect** — a realistic layer of snow on top of featured images or any elements you choose, drawn with SVG and CSS (no canvas, no library)

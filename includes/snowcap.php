@@ -3,8 +3,8 @@
  * Snow Cap Effect.
  *
  * Realistic snow piled on top of featured images or any elements chosen by CSS
- * selector. Drawn with static SVG + CSS (no canvas); fx-snowcap.js only attaches
- * the snow to the matching elements.
+ * selector. fx-snowcap.js draws a small inline SVG for each element (no canvas, no
+ * library) that follows the element's rounded corners; fx-snowcap.css styles it.
  *
  * @package Init_FX_Engine
  */
@@ -112,9 +112,30 @@ function init_plugin_suite_fx_engine_enqueue_snowcap() {
 		)
 	);
 
+	$payload = init_plugin_suite_fx_engine_snowcap_payload( $snowcap );
+
+	/**
+	 * Filter the configuration passed to the snow cap script on the front end.
+	 *
+	 * @since 2.0.6
+	 *
+	 * @param array $payload {
+	 *     Snow cap configuration.
+	 *
+	 *     @type string $selector      CSS selectors of the elements that get snow.
+	 *     @type int    $size          Snow height in pixels.
+	 *     @type bool   $sparkle       Whether to add twinkling sparkles.
+	 *     @type bool   $shadow        Whether to add the soft shadow under the snow.
+	 *     @type bool   $hideMobile    Whether to skip screens narrower than 768px.
+	 *     @type bool   $reducedMotion Whether to leave sparkles out for "reduce motion".
+	 * }
+	 * @param array $snowcap Saved snow cap settings.
+	 */
+	$payload = apply_filters( 'init_plugin_suite_fx_engine_snowcap_config', $payload, $snowcap );
+
 	wp_add_inline_script(
 		'init-plugin-suite-fx-snowcap',
-		'window.INIT_FX = window.INIT_FX || {}; window.INIT_FX.snowcap = ' . wp_json_encode( init_plugin_suite_fx_engine_snowcap_payload( $snowcap ) ) . ';',
+		'window.INIT_FX = window.INIT_FX || {}; window.INIT_FX.snowcap = ' . wp_json_encode( init_plugin_suite_fx_engine_snowcap_payload_clean( $payload ) ) . ';',
 		'before'
 	);
 }
@@ -136,6 +157,27 @@ function init_plugin_suite_fx_engine_snowcap_payload( $snowcap ) {
 		'shadow'        => ! empty( $snowcap['shadow'] ),
 		'hideMobile'    => ! empty( $snowcap['hide_mobile'] ),
 		'reducedMotion' => ! empty( $snowcap['reduced_motion'] ),
+	);
+}
+
+/**
+ * Re-check a (possibly filtered) payload so only expected keys and types reach the page.
+ *
+ * @param mixed $payload Snow cap configuration.
+ * @return array
+ */
+function init_plugin_suite_fx_engine_snowcap_payload_clean( $payload ) {
+	$payload  = is_array( $payload ) ? $payload : array();
+	$defaults = init_plugin_suite_fx_engine_snowcap_defaults();
+	$selector = init_plugin_suite_fx_engine_sanitize_snowcap_selector( $payload['selector'] ?? '' );
+
+	return array(
+		'selector'      => '' !== $selector ? $selector : $defaults['selector'],
+		'size'          => max( 10, min( 90, (int) ( $payload['size'] ?? $defaults['size'] ) ) ),
+		'sparkle'       => ! empty( $payload['sparkle'] ),
+		'shadow'        => ! empty( $payload['shadow'] ),
+		'hideMobile'    => ! empty( $payload['hideMobile'] ),
+		'reducedMotion' => ! empty( $payload['reducedMotion'] ),
 	);
 }
 
